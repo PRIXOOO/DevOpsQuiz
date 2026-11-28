@@ -1,4 +1,4 @@
-package ProjetDvops;
+package devopsquiz;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
