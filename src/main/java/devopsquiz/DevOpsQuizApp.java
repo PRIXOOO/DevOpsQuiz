@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class DevOpsQuizApp {
 
-    public static final String APP_VERSION = "1.0.0-dev";
+    public static final String APP_VERSION = "1.0.0";
 
     public static void main(String[] args) {
         if (args != null && args.length > 0) {
