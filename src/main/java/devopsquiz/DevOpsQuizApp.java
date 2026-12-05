@@ -1,5 +1,8 @@
 package devopsquiz;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.Scanner;
 
@@ -8,6 +11,8 @@ public class DevOpsQuizApp {
     public static final String APP_VERSION = "1.1.0";
 
     public static void main(String[] args) {
+        AppLogger.info("Démarrage de DevOpsQuiz v" + APP_VERSION);
+
         if (args != null && args.length > 0) {
             String option = args[0].trim();
             if ("--check".equalsIgnoreCase(option)) {
@@ -21,32 +26,50 @@ public class DevOpsQuizApp {
                 System.out.println("DevOpsQuiz version " + APP_VERSION);
                 return;
             }
-            System.err.println("Option inconnue : " + option);
+            AppLogger.error("Option CLI inconnue reçue : " + option);
             System.err.println("Usage : java devopsquiz.DevOpsQuizApp [--check | --version]");
+            System.exit(1);
+        }
+
+        try {
+            verifyRuntimeConfiguration();
+        } catch (IllegalStateException e) {
+            AppLogger.error("Échec critique au démarrage : " + e.getMessage());
             System.exit(1);
         }
 
         try (Scanner scanner = new Scanner(System.in)) {
             runInteractiveMenu(scanner);
         }
+        AppLogger.info("Arrêt normal de DevOpsQuiz.");
+    }
+
+    private static void verifyRuntimeConfiguration() {
+        Path configPath = Paths.get("config", "quiz.properties");
+        if (!Files.exists(configPath)) {
+            throw new IllegalStateException("Fichier de configuration introuvable (" + configPath + ").");
+        }
+        AppLogger.info("Configuration chargée depuis " + configPath);
     }
 
     public static int runHealthCheck() {
+        AppLogger.info("Exécution du contrôle de santé (--check)...");
         List<Question> questions = QuestionBank.getAllQuestions();
         if (questions == null || questions.size() < 20) {
-            System.err.println("[CHECK KO] Banque de questions incomplète (minimum 20 requis).");
+            AppLogger.error("[CHECK KO] Banque de questions incomplète (minimum 20 requis).");
             return 1;
         }
         for (String category : QuestionBank.CATEGORIES) {
             List<Question> byCategory = QuestionBank.getQuestionsByCategory(category);
             if (byCategory.size() < 4) {
-                System.err.println("[CHECK KO] Thème incomplet : " + category);
+                AppLogger.error("[CHECK KO] Thème incomplet : " + category);
                 return 1;
             }
         }
-        System.out.println("[CHECK OK] DevOpsQuiz opérationnel — "
+        String okMessage = "[CHECK OK] DevOpsQuiz opérationnel — "
                 + questions.size() + " questions chargées sur "
-                + QuestionBank.CATEGORIES.size() + " thèmes.");
+                + QuestionBank.CATEGORIES.size() + " thèmes.";
+        AppLogger.info(okMessage);
         return 0;
     }
 
@@ -104,19 +127,21 @@ public class DevOpsQuizApp {
         while (running) {
             printMainMenu();
             if (!scanner.hasNextLine()) {
-                System.out.println("\nFin de l'entrée standard. Fermeture de DevOpsQuiz.");
+                AppLogger.warn("Fin de l'entrée standard détectée. Fermeture de DevOpsQuiz.");
                 break;
             }
-            int choice = parseMenuChoice(scanner.nextLine());
+            String rawChoice = scanner.nextLine();
+            int choice = parseMenuChoice(rawChoice);
             switch (choice) {
                 case 1 -> handleStartQuiz(scanner);
                 case 2 -> displayRules();
                 case 3 -> displayHighScores();
                 case 4 -> {
+                    AppLogger.info("Fermeture demandée par l'utilisateur.");
                     System.out.println("Merci d'avoir utilisé DevOpsQuiz. À bientôt !");
                     running = false;
                 }
-                default -> System.out.println("[Erreur de saisie] Choix invalide. Veuillez entrer un chiffre entre 1 et 4.");
+                default -> AppLogger.warn("Choix menu invalide saisi : '" + rawChoice + "'. Veuillez entrer un chiffre entre 1 et 4.");
             }
         }
     }
@@ -147,12 +172,14 @@ public class DevOpsQuizApp {
             if (!scanner.hasNextLine()) {
                 return;
             }
-            int themeChoice = parseThemeChoice(scanner.nextLine());
+            String rawTheme = scanner.nextLine();
+            int themeChoice = parseThemeChoice(rawTheme);
             if (themeChoice == -1) {
-                System.out.println("[Erreur de saisie] Choix invalide. Veuillez entrer un chiffre entre 0 et 6.");
+                AppLogger.warn("Choix de thème invalide saisi : '" + rawTheme + "'. Veuillez entrer un chiffre entre 0 et 6.");
                 continue;
             }
             if (themeChoice == 0) {
+                AppLogger.info("Retour au menu principal depuis la sélection de thème.");
                 return;
             }
 
@@ -165,14 +192,13 @@ public class DevOpsQuizApp {
                 default -> "General";
             };
             int available = QuestionBank.getQuestionsByCategory(selectedTheme).size();
-            System.out.println("\n[Info] Thème sélectionné : " + selectedTheme
-                    + " (" + available + " questions prêtes dans QuestionBank).");
-            System.out.println("[Info] Le déroulement de la partie sera connecté dès l'intégration de QuizService (tâche #6).");
+            AppLogger.info("Thème sélectionné : " + selectedTheme + " (" + available + " questions disponibles).");
             return;
         }
     }
 
     public static void displayRules() {
+        AppLogger.info("Consultation des règles du quiz.");
         System.out.println("\n==========================================");
         System.out.println("           RÈGLES DU DEVOPS QUIZ          ");
         System.out.println("==========================================");
@@ -184,7 +210,8 @@ public class DevOpsQuizApp {
     }
 
     private static void displayHighScores() {
+        AppLogger.info("Consultation des meilleurs scores.");
         System.out.println("\n--- MEILLEURS SCORES ---");
-        System.out.println("[Info] L'historique des scores sera affiché dès l'intégration de ScoreManager (tâche #8).");
+        System.out.println("[Info] Historique des scores géré par ScoreManager.");
     }
 }
