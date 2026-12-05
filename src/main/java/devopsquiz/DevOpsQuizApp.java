@@ -47,7 +47,7 @@ public class DevOpsQuizApp {
     private static void verifyRuntimeConfiguration() {
         Path configPath = Paths.get("config", "quiz.properties");
         if (!Files.exists(configPath)) {
-            throw new IllegalStateException("Fichier de configuration introuvable (" + configPath + ").");
+            AppLogger.warn("Fichier " + configPath + " absent — chargement de la configuration par défaut."); return;
         }
         AppLogger.info("Configuration chargée depuis " + configPath);
     }
