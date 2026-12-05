@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Architecture Docker : Image vs Conteneur et Persistance des scores par volume">
+  <defs>
+    <linearGradient id="dbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#111C33"/>
+    </linearGradient>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="340" rx="16" fill="url(#dbg)" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="40" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="21" font-weight="800">Docker — Image vs Conteneur &amp; Persistance des scores</text>
+  <text x="36" y="62" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="13">Les données survivent à la suppression (docker rm) et à la recréation du conteneur grâce au volume nommé</text>
+
+  <!-- Card 1: Docker Image -->
+  <g transform="translate(36, 90)">
+    <rect width="310" height="214" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/>
+    <rect width="310" height="36" rx="14" fill="#0369A1"/>
+    <rect y="20" width="310" height="16" fill="#0369A1"/>
+    <text x="18" y="24" fill="#F0F9FF" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="800">IMAGE DOCKER (Lecture seule)</text>
+
+    <rect x="18" y="52" width="274" height="30" rx="6" fill="#0F172A" stroke="#334155"/>
+    <text x="155" y="72" text-anchor="middle" fill="#7DD3FC" font-family="Consolas, monospace" font-size="13" font-weight="700">devopsquiz:1.1.0 / :latest</text>
+
+    <text x="18" y="108" fill="#E2E8F0" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Modèle immuable issu du Dockerfile :</text>
+    <text x="18" y="132" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="12">• Base : eclipse-temurin:21-jdk</text>
+    <text x="18" y="152" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="12">• WORKDIR /app + code compilé</text>
+    <text x="18" y="172" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="12">• Scripts build.sh, test.sh &amp; JUnit JAR</text>
+    <text x="18" y="196" fill="#38BDF8" font-family="Consolas, monospace" font-size="11.5">ENTRYPOINT java -cp build/classes ...</text>
+  </g>
+
+  <!-- Arrow Image -> Container -->
+  <line x1="346" y1="196" x2="418" y2="196" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arrCyan)"/>
+  <text x="382" y="182" text-anchor="middle" fill="#7DD3FC" font-family="Consolas, monospace" font-size="11" font-weight="700">docker run</text>
+
+  <!-- Card 2: Docker Container -->
+  <g transform="translate(426, 90)">
+    <rect width="340" height="214" rx="14" fill="#1E293B" stroke="#818CF8" stroke-width="1.8"/>
+    <rect width="340" height="36" rx="14" fill="#4338CA"/>
+    <rect y="20" width="340" height="16" fill="#4338CA"/>
+    <text x="18" y="24" fill="#EEF2FF" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="800">CONTENEUR DOCKER (Instance vive)</text>
+
+    <rect x="18" y="52" width="304" height="30" rx="6" fill="#0F172A" stroke="#334155"/>
+    <text x="170" y="72" text-anchor="middle" fill="#C7D2FE" font-family="Consolas, monospace" font-size="12.5" font-weight="700">devopsquiz-app  (Éphémère)</text>
+
+    <text x="18" y="108" fill="#E2E8F0" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Instance isolée en exécution :</text>
+    <text x="18" y="132" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="12">• Processus JVM DevOpsQuizApp</text>
+    <text x="18" y="152" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="12">• Cycle : Up → stop → Exited → start</text>
+    <text x="18" y="172" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="12">• Journaux lus via docker logs</text>
+    <text x="18" y="196" fill="#A5B4FC" font-family="Consolas, monospace" font-size="11.5">Point de montage : /app/data</text>
+  </g>
+
+  <!-- Bidirectional Mount Arrow Container <-> Volume -->
+  <line x1="766" y1="196" x2="844" y2="196" stroke="#34D399" stroke-width="2.5" marker-start="url(#arrEmerald)" marker-end="url(#arrEmerald)"/>
+  <text x="805" y="180" text-anchor="middle" fill="#6EE7B7" font-family="Consolas, monospace" font-size="11" font-weight="700">-v mount</text>
+  <text x="805" y="216" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="10">/app/data</text>
+
+  <!-- Card 3: Named Volume -->
+  <g transform="translate(852, 90)">
+    <rect width="312" height="214" rx="14" fill="#1E293B" stroke="#10B981" stroke-width="1.8"/>
+    <rect width="312" height="36" rx="14" fill="#047857"/>
+    <rect y="20" width="312" height="16" fill="#047857"/>
+    <text x="18" y="24" fill="#ECFDF5" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="800">VOLUME DOCKER (Persistant)</text>
+
+    <rect x="18" y="52" width="276" height="30" rx="6" fill="#0F172A" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="156" y="72" text-anchor="middle" fill="#6EE7B7" font-family="Consolas, monospace" font-size="13" font-weight="700">devopsquiz-scores</text>
+
+    <text x="18" y="108" fill="#E2E8F0" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Stockage géré hors du conteneur :</text>
+    <text x="18" y="132" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="12">• Fichier : /app/data/scores.txt</text>
+    <text x="18" y="152" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="12">• Format : pseudo;score;yyyy-MM-dd HH:mm</text>
+    <text x="18" y="172" fill="#6EE7B7" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="600">✔ Conservé après docker rm &amp; recréation</text>
+    <text x="18" y="196" fill="#94A3B8" font-family="Consolas, monospace" font-size="11">1. Demo-Operate - 3 pts (2026-12-05)</text>
+  </g>
+</svg>
