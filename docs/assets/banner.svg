@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="DevOpsQuiz — Application Java Console et Pipeline CI/CD Complet">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="55%" stop-color="#111C33"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="loopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="20%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="85%" cy="55%" r="40%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glowLeft)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glowRight)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="17" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Top Accent Line -->
+  <rect x="48" y="34" width="110" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Eyebrow tag -->
+  <rect x="48" y="54" width="295" height="28" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+  <circle cx="66" cy="68" r="4.5" fill="#34D399"/>
+  <text x="80" y="73" fill="#CBD5E1" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.5">L3 MIAGE APP  •  MINI-PROJET DEVOPS</text>
+
+  <!-- Main Title -->
+  <text x="48" y="148" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-1">DevOps<tspan fill="url(#accent)">Quiz</tspan></text>
+
+  <!-- Subtitle -->
+  <text x="50" y="186" fill="#94A3B8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="400">Quiz Java en console &amp; chaîne CI/CD complète — de PLAN à MONITOR</text>
+
+  <!-- Tech Stack Pills -->
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">
+    <rect x="48" y="218" width="94" height="32" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+    <text x="95" y="239" text-anchor="middle" fill="#FDBA74">Java 21</text>
+
+    <rect x="152" y="218" width="118" height="32" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+    <text x="211" y="239" text-anchor="middle" fill="#6EE7B7">JUnit 5 (JAR)</text>
+
+    <rect x="280" y="218" width="96" height="32" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+    <text x="328" y="239" text-anchor="middle" fill="#FCA5A5">Jenkins</text>
+
+    <rect x="386" y="218" width="92" height="32" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+    <text x="432" y="239" text-anchor="middle" fill="#7DD3FC">Docker</text>
+
+    <rect x="488" y="218" width="124" height="32" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+    <text x="550" y="239" text-anchor="middle" fill="#C4B5FD">Ubuntu / WSL</text>
+
+    <rect x="622" y="218" width="76" height="32" rx="8" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+    <text x="660" y="239" text-anchor="middle" fill="#6EE7B7">v1.1.0</text>
+  </g>
+
+  <!-- Authors Footer -->
+  <text x="50" y="286" fill="#64748B" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Sarah Yahou (M1)  &amp;  Walid Kebbache (M2)   •   Sans Maven (javac + JUnit Console Standalone)</text>
+
+  <!-- Right Side Graphic: Stylized DevOps Infinity Loop -->
+  <g transform="translate(800, 44)">
+    <!-- Outer subtle card -->
+    <rect x="0" y="0" width="352" height="232" rx="16" fill="#0F172A" fill-opacity="0.72" stroke="#334155" stroke-width="1.2"/>
+    <text x="176" y="34" text-anchor="middle" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">CYCLE DEVOPS COMPLET</text>
+
+    <!-- Infinity path -->
+    <path d="M 176 122 C 146 72, 66 72, 66 122 C 66 172, 146 172, 176 122 C 206 72, 286 72, 286 122 C 286 172, 206 172, 176 122 Z"
+          fill="none" stroke="url(#loopGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 176 122 C 146 72, 66 72, 66 122 C 66 172, 146 172, 176 122 C 206 72, 286 72, 286 122 C 286 172, 206 172, 176 122 Z"
+          fill="none" stroke="#F8FAFC" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="6 8"/>
+
+    <!-- Center DEV / OPS Labels -->
+    <text x="114" y="127" text-anchor="middle" fill="#E0F2FE" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800">DEV</text>
+    <text x="238" y="127" text-anchor="middle" fill="#D1FAE5" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800">OPS</text>
+
+    <!-- Stage labels around loop -->
+    <g font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#CBD5E1">
+      <text x="90" y="68" text-anchor="middle">PLAN</text>
+      <text x="36" y="126" text-anchor="middle">CODE</text>
+      <text x="86" y="188" text-anchor="middle">BUILD</text>
+      <text x="150" y="188" text-anchor="middle">TEST</text>
+      <text x="206" y="68" text-anchor="middle">RELEASE</text>
+      <text x="272" y="68" text-anchor="middle">DEPLOY</text>
+      <text x="316" y="126" text-anchor="middle">OPERATE</text>
+      <text x="256" y="188" text-anchor="middle">MONITOR</text>
+    </g>
+
+    <!-- Bottom mini KPI strip -->
+    <line x1="20" y1="204" x2="332" y2="204" stroke="#1E293B" stroke-width="1"/>
+    <text x="72" y="221" text-anchor="middle" fill="#38BDF8" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700">20 QCM / 5 thèmes</text>
+    <text x="186" y="221" text-anchor="middle" fill="#34D399" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700">6/6 JUnit OK</text>
+    <text x="290" y="221" text-anchor="middle" fill="#A78BFA" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700">Docker + Logs</text>
+  </g>
+</svg>
