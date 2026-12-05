@@ -1,8 +1,10 @@
 package devopsquiz;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -31,12 +33,7 @@ public class DevOpsQuizApp {
             System.exit(1);
         }
 
-        try {
-            verifyRuntimeConfiguration();
-        } catch (IllegalStateException e) {
-            AppLogger.error("Échec critique au démarrage : " + e.getMessage());
-            System.exit(1);
-        }
+        verifyRuntimeConfiguration();
 
         try (Scanner scanner = new Scanner(System.in)) {
             runInteractiveMenu(scanner);
@@ -47,7 +44,8 @@ public class DevOpsQuizApp {
     private static void verifyRuntimeConfiguration() {
         Path configPath = Paths.get("config", "quiz.properties");
         if (!Files.exists(configPath)) {
-            AppLogger.warn("Fichier " + configPath + " absent — chargement de la configuration par défaut."); return;
+            AppLogger.warn("Fichier " + configPath + " absent — chargement de la configuration par défaut.");
+            return;
         }
         AppLogger.info("Configuration chargée depuis " + configPath);
     }
@@ -191,8 +189,64 @@ public class DevOpsQuizApp {
                 case 5 -> "Docker";
                 default -> "General";
             };
-            int available = QuestionBank.getQuestionsByCategory(selectedTheme).size();
-            AppLogger.info("Thème sélectionné : " + selectedTheme + " (" + available + " questions disponibles).");
+
+            QuizService quizService = new QuizService(QuestionBank.getAllQuestions());
+            List<Question> questions = "General".equals(selectedTheme)
+                    ? quizService.getGeneralQuiz()
+                    : quizService.getShuffledCategoryQuiz(selectedTheme);
+
+            AppLogger.info("Début de partie — Thème : " + selectedTheme + " (" + questions.size() + " questions).");
+
+            List<String> userAnswers = new ArrayList<>();
+            for (int i = 0; i < questions.size(); i++) {
+                Question q = questions.get(i);
+                System.out.println("\nQuestion " + (i + 1) + "/" + questions.size() + " :");
+                System.out.print(q.formatForDisplay());
+
+                String normalizedAnswer = null;
+                while (normalizedAnswer == null) {
+                    System.out.print("Votre réponse (A, B, C ou D) : ");
+                    if (!scanner.hasNextLine()) {
+                        AppLogger.warn("Interruption de partie : fin de l'entrée standard.");
+                        return;
+                    }
+                    String rawAnswer = scanner.nextLine();
+                    if (!isValidQuizAnswer(rawAnswer)) {
+                        AppLogger.warn("Réponse invalide saisie : '" + rawAnswer + "'. Veuillez saisir A, B, C ou D.");
+                        continue;
+                    }
+                    normalizedAnswer = normalizeQuizAnswer(rawAnswer);
+                }
+
+                userAnswers.add(normalizedAnswer);
+                if (quizService.checkAnswer(q, normalizedAnswer)) {
+                    System.out.println("-> Bonne réponse !");
+                } else {
+                    System.out.println("-> Mauvaise réponse. La bonne réponse était : " + q.getCorrectAnswer());
+                }
+            }
+
+            int score = quizService.calculateScore(questions, userAnswers);
+            System.out.println("\n==========================================");
+            System.out.println("               RÉSULTAT DU QUIZ           ");
+            System.out.println("==========================================");
+            System.out.println(quizService.buildSummary(score, questions.size()));
+
+            AppLogger.info("Fin de partie — Thème : " + selectedTheme + " | Score : " + score + "/" + questions.size());
+
+            System.out.print("Entrez votre pseudo pour enregistrer votre score (Entrée pour 'Joueur') : ");
+            if (scanner.hasNextLine()) {
+                String pseudo = scanner.nextLine().trim().replace(";", "_");
+                if (pseudo.isEmpty()) {
+                    pseudo = "Joueur";
+                }
+                try {
+                    new ScoreManager().saveScore(pseudo, score);
+                    AppLogger.info("Score enregistré pour " + pseudo + " (" + score + " pts).");
+                } catch (IOException e) {
+                    AppLogger.error("Impossible d'enregistrer le score : " + e.getMessage());
+                }
+            }
             return;
         }
     }
@@ -211,7 +265,11 @@ public class DevOpsQuizApp {
 
     private static void displayHighScores() {
         AppLogger.info("Consultation des meilleurs scores.");
-        System.out.println("\n--- MEILLEURS SCORES ---");
-        System.out.println("[Info] Historique des scores géré par ScoreManager.");
+        System.out.println();
+        try {
+            System.out.println(new ScoreManager().formatTopScores(5));
+        } catch (IOException e) {
+            AppLogger.error("Impossible de lire les meilleurs scores : " + e.getMessage());
+        }
     }
 }
