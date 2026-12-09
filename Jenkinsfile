@@ -3,6 +3,7 @@ pipeline {
 
     options {
         skipDefaultCheckout()
+        disableConcurrentBuilds()
     }
 
     triggers {
@@ -27,11 +28,25 @@ pipeline {
                 sh './test.sh'
             }
         }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                    set -eu
+                    commit="$(git rev-parse HEAD)"
+                    candidate="devopsquiz:$commit"
+                    docker build --tag "$candidate" .
+                    docker volume create devopsquiz-scores
+                    docker run --rm --volume devopsquiz-scores:/app/data "$candidate" --check
+                    docker tag "$candidate" devopsquiz:latest
+                '''
+            }
+        }
     }
 
     post {
         success {
-            echo 'Build réussi. DevOpsQuiz a été compilé et le contrôle de démarrage a réussi.'
+            echo 'Pipeline réussi. L’image validée est disponible sous devopsquiz:latest.'
         }
 
         failure {
