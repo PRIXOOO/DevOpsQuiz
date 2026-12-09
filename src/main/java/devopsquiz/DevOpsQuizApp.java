@@ -53,14 +53,11 @@ public class DevOpsQuizApp {
     public static int runHealthCheck() {
         AppLogger.info("Exécution du contrôle de santé (--check)...");
         List<Question> questions = QuestionBank.getAllQuestions();
-        if (questions == null || questions.size() < 20) {
-            AppLogger.error("[CHECK KO] Banque de questions incomplète (minimum 20 requis).");
-            return 1;
-        }
         for (String category : QuestionBank.CATEGORIES) {
-            List<Question> byCategory = QuestionBank.getQuestionsByCategory(category);
-            if (byCategory.size() < 4) {
-                AppLogger.error("[CHECK KO] Thème incomplet : " + category);
+            long count = questions.stream().filter(q -> q.getCategory().equalsIgnoreCase(category)).count();
+            if (count < QuizService.DEFAULT_QUIZ_SIZE) {
+                AppLogger.error("[CHECK KO] Thème incomplet : " + category
+                        + " (" + count + "/" + QuizService.DEFAULT_QUIZ_SIZE + " questions).");
                 return 1;
             }
         }
@@ -258,9 +255,11 @@ public class DevOpsQuizApp {
         System.out.println("==========================================");
         System.out.println("- 5 thèmes disponibles : Linux, Git, DevOps, Jenkins et Docker.");
         System.out.println("- Choisissez un thème précis ou le mode Général.");
+        System.out.println("- Chaque partie comporte " + QuizService.DEFAULT_QUIZ_SIZE + " questions.");
         System.out.println("- Chaque question propose 4 choix : A, B, C ou D.");
         System.out.println("- Chaque bonne réponse rapporte 1 point.");
-        System.out.println("- Votre score final, votre pourcentage et votre classement sont affichés en fin de partie.");
+        System.out.println("- En fin de partie, vous obtenez votre note, votre pourcentage et un message.");
+        System.out.println("- Le classement est accessible depuis le menu principal.");
     }
 
     private static void displayHighScores() {

@@ -36,30 +36,30 @@
 
 **DevOpsQuiz** est un quiz informatique en Java exécuté en console, conçu dans le cadre du **Mini-projet DevOps (L3 MIAGE APP)**. Il permet d'évaluer ses connaissances sur **Linux, Git/GitHub, DevOps, Jenkins et Docker**, tout en mettant en œuvre une chaîne **CI/CD reproductible sans Maven** (`javac`, JAR JUnit Platform Console Standalone, Jenkins et Docker).
 
-![Aperçu console DevOpsQuiz et exécution des 6 tests JUnit 5](docs/assets/console-preview.svg)
+![Aperçu historique de la console DevOpsQuiz et des premiers tests JUnit 5](docs/assets/console-preview.svg)
 
 ### Fonctionnalités implémentées
 
 | Réf. | Fonctionnalité | Implémentation dans le projet |
 | :---: | :--- | :--- |
-| **F1** | **Banque de 20 QCM sur 5 thèmes** | `Question` et `QuestionBank` — 4 questions par thème (*Linux, Git, DevOps, Jenkins, Docker*), 4 choix (`A` à `D`), 1 bonne réponse. |
-| **F2** | **Modes Catégorie & Général** | `QuizService` — Sélection d'un thème ciblé ou d'un quiz général de 10 questions avec mélange aléatoire (`Collections.shuffle`, v1.1.0). |
-| **F3** | **Calcul du score et bilan** | `QuizService` — `+1` point par bonne réponse, affichage de la note, du pourcentage de réussite et d'un message personnalisé (`≥ 80%`, `≥ 50%`, `< 50%`). |
+| **F1** | **Banque de 50 QCM sur 5 thèmes** | `Question` et `QuestionBank` — 10 questions par thème (*Linux, Git/GitHub, DevOps, Jenkins, Docker*), 4 choix (`A` à `D`), 1 bonne réponse. |
+| **F2** | **Modes Catégorie & Général** | `QuizService` — 10 questions distinctes par partie. Le mode Catégorie mélange les questions du thème choisi. Le mode Général en tire 10 dans la banque complète après mélange. |
+| **F3** | **Calcul du score et bilan** | `QuizService` — 1 point par bonne réponse, affichage de la note sur 10, du pourcentage de réussite et d'un message personnalisé (`≥ 80%`, `≥ 50%`, `< 50%`). |
 | **F4** | **Persistance & classement** | `ScoreManager` — Sauvegarde au format `pseudo;score;yyyy-MM-dd HH:mm` dans `data/scores.txt` (ou via `SCORES_FILE`) et affichage du Top 5. |
 | **F5** | **Robustesse des saisies** | `DevOpsQuizApp` — Validation stricte du menu (`1-4`), des thèmes (`0-6`) et des réponses (`A-D`, insensible à la casse/espaces) sans arrêt brutal. |
 | **CI/CD** | **Contrôles non interactifs** | Options CLI `--version` et `--check` permettant à Jenkins et Docker de valider l'application sans saisie clavier. |
 | **Logs** | **Journalisation structurée** | `AppLogger` — Logs horodatés `[INFO]`, `[WARN]`, `[ERROR]` écrits dans la console (`stdout`/`stderr`) et dans `logs/devopsquiz.log`. |
 
 <details>
-<summary>📚 Voir le détail des 5 thèmes couverts par la banque de questions (20 QCM)</summary>
+<summary>📚 Voir le détail des 5 thèmes couverts par la banque de questions (50 QCM)</summary>
 
 | Thème | Questions | Notions évaluées |
 | :--- | :---: | :--- |
-| **Linux** | 4 | Noyau Linux, `pwd`, permissions `chmod 750`, gestion de services `systemctl enable --now` |
-| **Git** | 4 | Staging area (`git add`), clé publique SSH (`id_ed25519.pub`), SemVer, annulation propre (`git revert`) |
-| **DevOps** | 4 | Piliers CALMS, culture DevOps, Continuous Delivery vs Deployment, modèles Cloud (PaaS) |
-| **Jenkins** | 4 | Pipeline as Code (`Jenkinsfile`), Java LTS requis, statut `FAILURE` sur code retour `1`, `pollSCM` |
-| **Docker** | 4 | Image vs Conteneur, mapping de ports `-p`, persistance par volumes, build multi-étapes |
+| **Linux** | 10 | Noyau, commandes shell, permissions, recherche de fichiers, stockage, journaux systemd, signaux |
+| **Git/GitHub** | 10 | Index, clé publique SSH, SemVer, annulation, branches, récupération de références, pull requests |
+| **DevOps** | 10 | CALMS, CI/CD, PaaS, infrastructure en tant que code, canari, retour arrière, métriques, secrets |
+| **Jenkins** | 10 | `Jenkinsfile`, Java, statuts de build, `pollSCM`, agents, étapes, artefacts, identifiants |
+| **Docker** | 10 | Images et conteneurs, ports, volumes, builds multi-étapes, contexte, tags, terminal interactif |
 
 </details>
 
@@ -73,13 +73,13 @@ DevOpsQuiz/
 │   ├── main/java/devopsquiz/
 │   │   ├── DevOpsQuizApp.java       # Point d'entrée, menu console, validation F5, --check & --version
 │   │   ├── Question.java            # Modèle immuable d'une question QCM et vérification de réponse
-│   │   ├── QuestionBank.java        # Banque de 20 QCM répartis sur 5 thèmes (F1)
+│   │   ├── QuestionBank.java        # Banque de 50 QCM répartis sur 5 thèmes (F1)
 │   │   ├── QuizService.java         # Sélection, mélange aléatoire (v1.1.0), score & bilan (F2, F3)
 │   │   ├── ScoreManager.java        # Persistance fichier (data/scores.txt) et classement Top 5 (F4)
 │   │   └── AppLogger.java           # Journalisation console + logs/devopsquiz.log (MONITOR)
 │   └── test/java/devopsquiz/
 │       ├── QuestionTest.java        # 3 tests JUnit 5 : bonne réponse, mauvaise réponse, saisies invalides
-│       ├── QuizServiceTest.java     # 2 tests JUnit 5 : calcul score/% et filtrage insensible à la casse
+│       ├── QuizServiceTest.java     # 9 tests JUnit 5 : score, filtrage, tirages et unicité des énoncés
 │       └── ScoreManagerTest.java    # 1 test JUnit 5 : persistance fichier dans @TempDir et classement
 ├── lib/
 │   └── junit-platform-console-standalone.jar   # Runner JUnit 5 autonome (sans Maven)
@@ -177,7 +177,7 @@ java -cp build/classes devopsquiz.DevOpsQuizApp
 | :--- | :--- | :---: |
 | `java -cp build/classes devopsquiz.DevOpsQuizApp` | Lance le menu principal interactif en console | `0` |
 | `... devopsquiz.DevOpsQuizApp --version` | Affiche `DevOpsQuiz version 1.1.0` | `0` |
-| `... devopsquiz.DevOpsQuizApp --check` | Vérifie qu'au moins 20 questions et 4 par thème sont chargées | `0` (OK) / `1` (KO) |
+| `... devopsquiz.DevOpsQuizApp --check` | Vérifie que chacun des cinq thèmes propose au moins 10 questions | `0` (OK) / `1` (KO) |
 | `SCORES_FILE=/chemin/scores.txt` | Surcharge le chemin de sauvegarde des scores (défaut : `data/scores.txt`) | — |
 
 ---
@@ -211,12 +211,12 @@ java -jar lib/junit-platform-console-standalone.jar execute \
   --fail-if-no-tests
 ```
 
-### Couverture de la suite de 6 tests
+### Couverture de la suite de 13 tests
 
 | Classe de test | Auteur | Tests vérifiés |
 | :--- | :---: | :--- |
 | `QuestionTest` | M1 (Sarah) | **3 tests** — Bonne réponse (majuscule/minuscule/espaces), rejet d'une mauvaise réponse, rejet des saisies invalides (`"E"`, `"12"`, `""`, `null`, choix menu/thème non numériques). |
-| `QuizServiceTest` | M2 (Walid) | **2 tests** — Calcul exact du score et du pourcentage (`calculateScore`, `calculatePercentage`) + filtrage par catégorie insensible à la casse (`"lInUx"`). |
+| `QuizServiceTest` | M2 (Walid) | **9 tests** — Score et pourcentage, filtrage insensible à la casse, tirage de 10 questions distinctes dans chacun des cinq thèmes et en mode Général à partir de la vraie banque, unicité des énoncés dans la banque. |
 | `ScoreManagerTest` | M2 (Walid) | **1 test** — Persistance réelle des scores sur disque (`@TempDir`), relecture depuis une nouvelle instance et tri du classement (`getTopScores`). |
 
 > **Porte qualité CI :** si un seul test échoue, JUnit retourne le code de sortie `1`. Jenkins marque immédiatement le build en **`FAILURE`** et **bloque le déploiement Docker**.
@@ -232,16 +232,20 @@ Le fichier [`Jenkinsfile`](Jenkinsfile) à la racine du dépôt définit le pipe
 - **Déclenchement automatique :** `pollSCM('H/2 * * * *')` interroge GitHub toutes les 2 minutes (adapté à un serveur Jenkins local sur Ubuntu/WSL non exposé publiquement).
 - **Stage `Checkout` :** récupération automatique du dépôt Git configuré dans le job Jenkins.
 - **Stage `Build & Check` :** exécution de `./build.sh` (`javac`, `--version`, `--check`).
-- **Stage `Test` :** exécution de `./test.sh` (compilation et passage des 6 tests JUnit 5).
-- **Déploiement Docker conditionnel :** si et seulement si le build et les 6 tests réussissent, construction de l'image Docker, montage du volume `devopsquiz-scores`, contrôle non interactif `--check` et mise à jour du tag `devopsquiz:latest`.
+- **Stage `Test`** — Exécution de `./test.sh` (compilation et passage des 13 tests JUnit 5).
+- **Stage `Deploy`** — Après les tests, Jenkins construit l'image depuis le `Dockerfile` avec le tag `devopsquiz:<SHA-du-commit>`. Il crée ou réutilise le volume `devopsquiz-scores`, le monte sur `/app/data` et exécute `--check` dans un conteneur temporaire. Après succès, il applique `devopsquiz:latest` à l'image validée sur le moteur Docker de l'agent.
+
+Un échec de compilation ou de test bloque le stage `Deploy`. Un échec de construction ou du contrôle dans Docker bloque la mise à jour de `latest`. Dans ces cas, le pipeline passe en `FAILURE`, le tag précédent reste disponible et le volume des scores est conservé.
 
 ### Configurer et lancer le pipeline dans Jenkins
+
+L'agent Jenkins doit disposer de Git, du JDK 21 et d'un accès au moteur Docker pour exécuter `docker build` et `docker run`.
 
 1. Dans Jenkins (`http://localhost:8080`), créez un nouvel item de type **Pipeline** (ex. `DevOpsQuiz`).
 2. Dans **Pipeline → Definition**, sélectionnez **Pipeline script from SCM**.
 3. Choisissez **SCM : Git**, renseignez l'URL `https://github.com/PRIXOOO/DevOpsQuiz.git` et la branche `*/develop` (ou `*/main`).
 4. Conservez le **Script Path** sur `Jenkinsfile` et enregistrez.
-5. Lancez un premier build manuel (**Lancer un build**) afin d'activer la planification `pollSCM('H/2 * * * *')`. Tout `git push` ultérieur déclenchera automatiquement la chaîne CI/CD.
+5. Lancez un premier build manuel (**Lancer un build**) afin d'activer la planification `pollSCM('H/2 * * * *')`. Un push sur la branche surveillée déclenchera la chaîne CI/CD au prochain sondage.
 
 ---
 
@@ -251,18 +255,20 @@ Le fichier [`Jenkinsfile`](Jenkinsfile) à la racine du dépôt définit le pipe
 
 ### Construction et exécution (`DEPLOY`)
 
+Le contrôle du pipeline s'exécute sans terminal ni entrée clavier. Pour jouer, lancez le conteneur avec `-it` pour ouvrir l'entrée standard et allouer un terminal.
+
 ```bash
-# 1. Construire l'image Docker et appliquer les tags de version
-docker build -t devopsquiz:1.1.0 -t devopsquiz:latest .
+# Reproduire le stage Deploy depuis le checkout Git
+commit="$(git rev-parse HEAD)" &&
+  candidate="devopsquiz:$commit" &&
+  docker build --tag "$candidate" . &&
+  docker volume create devopsquiz-scores &&
+  docker run --rm --volume devopsquiz-scores:/app/data "$candidate" --check &&
+  docker tag "$candidate" devopsquiz:latest
+```
 
-# 2. Contrôles de santé non interactifs (utilisés par le pipeline CI/CD)
-docker run --rm devopsquiz:latest --version
-docker run --rm devopsquiz:latest --check
-
-# 3. Créer le volume persistant pour les scores
-docker volume create devopsquiz-scores
-
-# 4. Lancer DevOpsQuiz en mode interactif avec persistance des scores
+```bash
+# Jouer dans l'image validée et conserver les scores
 docker run -it --rm \
   -v devopsquiz-scores:/app/data \
   --name devopsquiz-app \
