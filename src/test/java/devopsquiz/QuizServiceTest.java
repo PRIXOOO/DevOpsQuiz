@@ -23,7 +23,7 @@ class QuizServiceTest {
 
         int score = service.calculateScore(questions, List.of("A", "A", "C"));
 
-        assertEquals(99, score);
+        assertEquals(2, score);
         assertEquals(200.0 / 3.0, service.calculatePercentage(score, questions.size()), 1e-9);
     }
 
