@@ -2,6 +2,13 @@
 
 Toutes les évolutions notables de **DevOpsQuiz** sont consignées dans ce fichier.
 
+## [1.2.0] - 2026-12-12
+
+### Ajouté
+- Extension de la banque à 50 QCM répartis sur 5 thèmes (Linux, Git, DevOps, Jenkins, Docker).
+- Ajout des logs horodatés (`AppLogger`) et extension à 13 tests unitaires JUnit 5.
+- Conteneurisation avec `Dockerfile` et persistance des scores via un volume Docker.
+
 ## [1.1.0] - 2026-12-03
 
 ### Ajouté
