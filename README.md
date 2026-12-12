@@ -392,3 +392,6 @@ Projet réalisé en binôme en **L3 MIAGE APP** :
 <div align="center">
   <sub>Mini-projet DevOps — L3 MIAGE APP • Compilé sans Maven avec <code>javac</code>, testé avec JUnit 5, orchestré par Jenkins et déployé sous Docker.</sub>
 </div>
+<!-- Demo declenchement CI/CD -->
+<!-- Demo declenchement CI/CD -->
+<!-- Demo declenchement CI/CD -->
